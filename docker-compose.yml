@@ -1,0 +1,12 @@
+version: "3.8"
+services:
+  blazenodes-bot:
+    build: .
+    container_name: blazenodes-bot
+    restart: always
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+    volumes:
+      - ./temp_dockerfiles:/app/temp_dockerfiles
+      - ./migrations:/app/migrations
+    network_mode: bridge
